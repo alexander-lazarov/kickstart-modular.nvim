@@ -11,15 +11,18 @@ return {
     config = function()
       ---@diagnostic disable-next-line: missing-fields
       require('tokyonight').setup {
+        style = 'night', -- Used when 'background' is dark
+        light_style = 'day', -- Used when 'background' is light
         styles = {
           comments = { italic = false }, -- Disable italics in comments
         },
       }
 
       -- Load the colorscheme here.
-      -- Like many other themes, this one has different styles, and you could load
-      -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-      vim.cmd.colorscheme 'tokyonight-night'
+      -- Plain 'tokyonight' follows the 'background' option, which Neovim sets
+      -- from the terminal's background color. A suffixed name such as
+      -- 'tokyonight-night' forces one style and ignores the terminal theme.
+      vim.cmd.colorscheme 'tokyonight'
     end,
   },
 }
